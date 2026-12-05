@@ -74,7 +74,7 @@
     <string name="unlock_title">Déverrouillez votre coffre-fort</string>
     <string name="unlock_enter_password">Entrer le mot de passe</string>
     <string name="unlock_button">Déverrouiller</string>
-    <string name="unlock_wrong_password">\u26A0 Mot de passe incorrect</string>
+    <string name="unlock_wrong_password">Mot de passe incorrect</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Il n\'y a aucun fichier dans votre coffre-fort</string>
@@ -268,6 +268,7 @@
     <string name="backup_restore_archive">Archive</string> <!-- TODO: machine translated | EN: Archive -->
     <string name="backup_restore_archive_created">Créée</string> <!-- TODO: machine translated | EN: Created -->
     <string name="backup_restore_archive_encryption">Chiffrement</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_platform">Plateforme</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">Compatibilité</string> <!-- TODO: machine translated | EN: Compatibility -->
     <string name="backup_restore_compatibility_up_to_date">À jour (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
     <string name="backup_restore_compatibility_backwards">Rétrocompatible (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->

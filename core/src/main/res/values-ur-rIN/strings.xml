@@ -74,7 +74,7 @@
     <string name="unlock_title">اپنا سیف کھولیں</string>
     <string name="unlock_enter_password">پاس ورڈ ڈالیں</string>
     <string name="unlock_button">کھولیں</string>
-    <string name="unlock_wrong_password">\u26A0۰ غلط پاس ورڈ</string>
+    <string name="unlock_wrong_password">غلط پاس ورڈ</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">آپ کے سیف میں کچھ نہیں ہے</string>
@@ -267,6 +267,7 @@
     <string name="backup_restore_archive">آرکائیو</string> <!-- TODO: machine translated | EN: Archive -->
     <string name="backup_restore_archive_created">بنایا گیا</string> <!-- TODO: machine translated | EN: Created -->
     <string name="backup_restore_archive_encryption">خفیہ کاری</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_platform">پلیٹ فارم</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">مطابقت</string> <!-- TODO: machine translated | EN: Compatibility -->
     <string name="backup_restore_compatibility_up_to_date">تازہ ترین (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
     <string name="backup_restore_compatibility_backwards">پرانے ورژن سے مطابقت (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->

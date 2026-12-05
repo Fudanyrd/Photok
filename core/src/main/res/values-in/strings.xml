@@ -74,7 +74,7 @@
     <string name="unlock_title">Buka kunci brankasmu</string>
     <string name="unlock_enter_password">Masukkan kata sandi</string>
     <string name="unlock_button">Buka kunci</string>
-    <string name="unlock_wrong_password">\u26A0 Kata sandi salah</string>
+    <string name="unlock_wrong_password">Kata sandi salah</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Tidak ada file di brankasmu</string>
@@ -267,6 +267,7 @@
     <string name="backup_restore_archive">Arsip</string> <!-- TODO: machine translated | EN: Archive -->
     <string name="backup_restore_archive_created">Dibuat</string> <!-- TODO: machine translated | EN: Created -->
     <string name="backup_restore_archive_encryption">Enkripsi</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_platform">Platform</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">Kompatibilitas</string> <!-- TODO: machine translated | EN: Compatibility -->
     <string name="backup_restore_compatibility_up_to_date">Terbaru (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
     <string name="backup_restore_compatibility_backwards">Kompatibel mundur (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->

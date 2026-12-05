@@ -74,7 +74,7 @@
     <string name="unlock_title">Unlock your safe</string>
     <string name="unlock_enter_password">Enter password</string>
     <string name="unlock_button">Unlock</string>
-    <string name="unlock_wrong_password">\u26A0 Wrong password</string>
+    <string name="unlock_wrong_password">Wrong password</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">There are no files in your safe</string>
@@ -267,6 +267,7 @@
     <string name="backup_restore_archive">Archive</string>
     <string name="backup_restore_archive_created">Created</string>
     <string name="backup_restore_archive_encryption">Encryption</string>
+    <string name="backup_restore_archive_platform">Platform</string>
     <string name="backup_restore_archive_compatibility">Compatibility</string>
     <string name="backup_restore_compatibility_up_to_date">Up to date (V%1$d)</string>
     <string name="backup_restore_compatibility_backwards">Backwards compatible (V%1$d)</string>
