@@ -114,8 +114,6 @@ import dev.leonlatsch.photok.settings.domain.models.SettingsEnum
 import dev.leonlatsch.photok.settings.domain.models.SystemDesignEnum
 import dev.leonlatsch.photok.settings.ui.SettingsActionKeys
 import dev.leonlatsch.photok.settings.ui.changepassword.ChangePasswordSheet
-import dev.leonlatsch.photok.settings.ui.hideapp.SecretLaunchCodeDialog
-import dev.leonlatsch.photok.settings.ui.hideapp.ToggleAppVisibilityDialog
 import dev.leonlatsch.photok.telemetry.ui.TelemetryExplanationSheet
 import dev.leonlatsch.photok.ui.theme.AppTheme
 import dev.leonlatsch.photok.ui.theme.Dimens
@@ -149,7 +147,6 @@ fun SettingsCallbacks(
             ).show(activity.supportFragmentManager)
         }
 
-    var showSecretLaunchCodeDialog by remember { mutableStateOf(false) }
     var showUsageDataSheet by rememberSaveable { mutableStateOf(false) }
     var showRecoveryPhraseSheet by rememberSaveable { mutableStateOf(false) }
     var showChangePasswordSheet by rememberSaveable { mutableStateOf(false) }
@@ -180,11 +177,6 @@ fun SettingsCallbacks(
             false
         }
 
-        viewModel.registerPreferenceCallback(Config.SECURITY_DIAL_LAUNCH_CODE) {
-            showSecretLaunchCodeDialog = true
-            false
-        }
-
         viewModel.registerPreferenceCallback(SettingsActionKeys.KEY_ACTION_RECOVERY_PHRASE) {
             showRecoveryPhraseSheet = true
             false
@@ -212,7 +204,7 @@ fun SettingsCallbacks(
         }
 
         viewModel.registerPreferenceCallback(SettingsActionKeys.KEY_ACTION_HIDE_APP) {
-            ToggleAppVisibilityDialog().show(activity.supportFragmentManager)
+            navigator.navigate(AppRoute.HideApp)
             false
         }
 
@@ -251,27 +243,31 @@ fun SettingsCallbacks(
             false
         }
 
-        viewModel.registerPreferenceCallback(SettingsActionKeys.KEY_ACTION_CREDITS) {
-            navigator.navigate(AppRoute.Credits)
-            false
-        }
-
         viewModel.registerPreferenceCallback(SettingsActionKeys.KEY_ACTION_TELEMETRY) {
             showUsageDataSheet = true
             false
         }
 
-        viewModel.registerPreferenceCallback(SettingsActionKeys.KEY_ACTION_ABOUT) {
-            navigator.navigate(AppRoute.About)
+        viewModel.registerPreferenceCallback(SettingsActionKeys.KEY_ACTION_WEBSITE) {
+            context.openUrl(context.getString(R.string.about_photok_website_url))
             false
         }
 
-    }
+        viewModel.registerPreferenceCallback(SettingsActionKeys.KEY_ACTION_PRIVACY_POLICY) {
+            context.openUrl(context.getString(R.string.about_privacy_policy_url))
+            false
+        }
 
-    SecretLaunchCodeDialog(
-        show = showSecretLaunchCodeDialog,
-        onDismissRequest = { showSecretLaunchCodeDialog = false },
-    )
+        viewModel.registerPreferenceCallback(SettingsActionKeys.KEY_ACTION_ACKNOWLEDGEMENTS) {
+            navigator.navigate(AppRoute.Acknowledgements)
+            false
+        }
+
+        viewModel.registerPreferenceCallback(SettingsActionKeys.KEY_ACTION_IMPRINT) {
+            navigator.navigate(AppRoute.Imprint)
+            false
+        }
+    }
 
     TelemetryExplanationSheet(
         visible = showUsageDataSheet,
@@ -422,30 +418,22 @@ private fun SettingsPreferenceSections(
         }
 
         for (section in sections) {
-            PreferenceSectionView(section = section) {
-                for (preference in section.preferences) {
-                    val isFirst = preference == section.preferences.first()
-                    val isLast = preference == section.preferences.last()
-
-                    val shape = when {
-                        section.preferences.size == 1 -> RoundedCornerShape(18.dp)
-                        isFirst -> RoundedCornerShape(18.dp, 18.dp, 6.dp, 6.dp)
-                        isLast -> RoundedCornerShape(6.dp, 6.dp, 18.dp, 18.dp)
-                        else -> RoundedCornerShape(6.dp)
-                    }
-
+            PreferenceSectionView(
+                title = stringResource(section.title),
+                summary = section.summary?.let { stringResource(it) },
+            ) {
+                section.preferences.forEachIndexed { index, preference ->
                     Box {
-                        Surface(
-                            shape = shape,
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
-                            modifier = Modifier.padding(bottom = Dimens.spacingXxSmall),
+                        PreferenceItemSurface(
+                            index = index,
+                            count = section.preferences.size,
                         ) {
                             when (preference) {
                                 is Preference.Simple -> {
                                     PreferenceView(
                                         icon = painterResource(preference.icon),
                                         title = stringResource(preference.title),
-                                        summary = stringResource(preference.summary),
+                                        summary = preference.summary?.let { stringResource(it) },
                                         paywallSource = preference.paywallSource,
                                         showProBadge = preference.showProBadge,
                                         badgeCount = if (preference.key == SettingsActionKeys.KEY_ACTION_INTRUDER_WARNINGS) {
@@ -485,12 +473,17 @@ private fun SettingsPreferenceSections(
                 }
             }
         }
+
+        DeveloperSection()
+
+        SettingsFooter()
     }
 }
 
 @Composable
 fun PreferenceSectionView(
-    section: PreferenceSection,
+    title: String,
+    summary: String?,
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -498,7 +491,7 @@ fun PreferenceSectionView(
         modifier = modifier,
     ) {
         Text(
-            text = stringResource(section.title),
+            text = title,
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier
                 .padding(
@@ -506,9 +499,9 @@ fun PreferenceSectionView(
                 )
         )
 
-        if (section.summary != null) {
+        if (summary != null) {
             Text(
-                text = stringResource(section.summary!!),
+                text = summary,
                 fontSize = 16.sp,
                 color = MaterialTheme.colorScheme.secondary,
                 modifier = Modifier
@@ -527,6 +520,27 @@ fun PreferenceSectionView(
         }
 
     }
+}
+
+@Composable
+fun PreferenceItemSurface(
+    index: Int,
+    count: Int,
+    content: @Composable () -> Unit,
+) {
+    val shape = when {
+        count == 1 -> RoundedCornerShape(18.dp)
+        index == 0 -> RoundedCornerShape(18.dp, 18.dp, 6.dp, 6.dp)
+        index == count - 1 -> RoundedCornerShape(6.dp, 6.dp, 18.dp, 18.dp)
+        else -> RoundedCornerShape(6.dp)
+    }
+
+    Surface(
+        shape = shape,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.padding(bottom = Dimens.spacingXxSmall),
+        content = content,
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -647,7 +661,7 @@ fun PreferenceSwitchView(
 fun PreferenceView(
     icon: Painter,
     title: String,
-    summary: String,
+    summary: String?,
     paywallSource: PaywallSource?,
     showProBadge: Boolean,
     proFeaturesActive: Boolean,
@@ -699,11 +713,13 @@ fun PreferenceView(
                 style = MaterialTheme.typography.bodyLarge,
             )
 
-            Text(
-                text = summary,
-                fontSize = 14.sp,
-                color = MaterialTheme.colorScheme.outline,
-            )
+            if (summary != null) {
+                Text(
+                    text = summary,
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.outline,
+                )
+            }
         }
 
         if (badgeCount > 0) {
