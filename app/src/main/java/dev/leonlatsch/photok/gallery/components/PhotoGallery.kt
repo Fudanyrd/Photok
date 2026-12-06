@@ -27,10 +27,9 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
@@ -74,6 +73,8 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -349,7 +350,22 @@ private fun PhotoGrid(
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(columnCount),
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .dragToSelect(
+                gridState = gridState,
+                keys = photos.map { it.uuid },
+                contentPadding = contentPadding,
+                onBegan = {
+                    multiSelectionState.beginDrag(it)
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                },
+                onChanged = {
+                    multiSelectionState.updateDrag(it)
+                    haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+                },
+                onEnded = { multiSelectionState.endDrag() },
+            ),
         state = gridState,
         contentPadding = contentPadding,
     ) {
@@ -434,7 +450,6 @@ fun Modifier.multiSelectionItem(selected: Boolean): Modifier {
         .clip(RoundedCornerShape(animatedShape))
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun GalleryPhotoTile(
     modifier: Modifier = Modifier,
@@ -447,13 +462,18 @@ private fun GalleryPhotoTile(
     Box(
         modifier = modifier
             .padding(.5.dp)
-            .combinedClickable(
+            .clickable(
                 role = Role.Image,
                 onClick = onClicked,
-                onLongClick = onLongPress,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
             )
+            .semantics {
+                onLongClick {
+                    onLongPress()
+                    true
+                }
+            }
     ) {
         val contentModifier = Modifier
             .multiSelectionItem(selected)
