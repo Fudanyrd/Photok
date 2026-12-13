@@ -564,6 +564,7 @@
     <string name="cloud_backup_error_network">网络错误。请检查你的连接并重试。</string> <!-- TODO: machine translated | EN: Network error. Check your connection and try again. -->
     <string name="cloud_backup_error_remote">Google Drive 返回错误（%1$d）。请重试。</string> <!-- TODO: machine translated | EN: Google Drive returned an error (%1$d). Please try again. -->
     <string name="cloud_backup_error_cancelled">操作已取消。</string> <!-- TODO: machine translated | EN: The operation was canceled. -->
+    <string name="cloud_backup_error_storage">文件系统出错。</string>
     <string name="cloud_backup_error_generic">出错了。请重试。</string> <!-- TODO: machine translated | EN: Something went wrong. Please try again. -->
     <string name="cloud_backup_confirm_password">确认你的保险库密码以创建备份。</string> <!-- TODO: machine translated | EN: Confirm your vault password to create the backup. -->
     <string name="import_menu_restore_drive_title">从 Google Drive 恢复</string> <!-- TODO: machine translated | EN: Restore from Google Drive -->

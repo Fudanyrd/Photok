@@ -567,6 +567,7 @@
     <string name="cloud_backup_error_network">Network error. Check your connection and try again.</string>
     <string name="cloud_backup_error_remote">Google Drive returned an error (%1$d). Please try again.</string>
     <string name="cloud_backup_error_cancelled">The operation was canceled.</string>
+    <string name="cloud_backup_error_storage">Filesystem error.</string>
     <string name="cloud_backup_error_generic">Something went wrong. Please try again.</string>
     <string name="cloud_backup_confirm_password">Confirm your vault password to create the backup.</string>
     <string name="import_menu_restore_drive_title">Restore from Google Drive</string>

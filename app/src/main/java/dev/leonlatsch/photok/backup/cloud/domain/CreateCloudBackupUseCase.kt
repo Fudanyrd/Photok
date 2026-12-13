@@ -19,6 +19,7 @@ package dev.leonlatsch.photok.backup.cloud.domain
 import dev.leonlatsch.photok.backup.domain.BackupStrategyImpl
 import dev.leonlatsch.photok.encryption.domain.VaultProtectionRepository
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
+import dev.leonlatsch.photok.io.ZipEntryResult
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -72,16 +73,23 @@ class CreateCloudBackupUseCase @Inject constructor(
                 // the sum of the vault file sizes, which the space check above relies on.
                 zip.setLevel(Deflater.NO_COMPRESSION)
 
-                backupStrategy.createMetaFileInBackup(zip).getOrThrow()
+                val result = backupStrategy.createMetaFileInBackup(zip)
+                if (result != ZipEntryResult.Written) {
+                    // rethrow the exception.
+                    if (result is ZipEntryResult.InputFailed) {
+                        throw CloudError.ZipInputError(result.error)
+                    } else if (result is ZipEntryResult.OutputFailed) {
+                        throw CloudError.ZipOutputError(result.error)
+                    }
+                }
 
                 photos.forEachIndexed { index, photo ->
                     coroutineContext.ensureActive()
 
-                    backupStrategy.writePhotoToBackup(photo, zip)
-                        .onFailure {
-                            failedPhotos++
-                            Timber.e(it, "Could not add ${photo.uuid} to the cloud backup")
-                        }
+                      if (backupStrategy.writePhotoToBackup(photo, zip) != ZipEntryResult.Written) {
+                          failedPhotos++
+                          Timber.e("Could not add ${photo.uuid} to the cloud backup")
+                      }
 
                     onProgress(index + 1, photos.size)
                 }

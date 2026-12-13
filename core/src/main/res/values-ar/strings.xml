@@ -564,6 +564,7 @@
     <string name="cloud_backup_error_network">خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.</string> <!-- TODO: machine translated | EN: Network error. Check your connection and try again. -->
     <string name="cloud_backup_error_remote">أعاد Google Drive خطأ (%1$d). يرجى المحاولة مرة أخرى.</string> <!-- TODO: machine translated | EN: Google Drive returned an error (%1$d). Please try again. -->
     <string name="cloud_backup_error_cancelled">تم إلغاء العملية.</string> <!-- TODO: machine translated | EN: The operation was canceled. -->
+    <string name="cloud_backup_error_storage">خطأ في نظام الملفات.</string> <!-- TODO: machine translated | EN: Filesystem error. -->
     <string name="cloud_backup_error_generic">حدث خطأ ما. يرجى المحاولة مرة أخرى.</string> <!-- TODO: machine translated | EN: Something went wrong. Please try again. -->
     <string name="cloud_backup_confirm_password">أكّد كلمة مرور خزنتك لإنشاء النسخة الاحتياطية.</string> <!-- TODO: machine translated | EN: Confirm your vault password to create the backup. -->
     <string name="import_menu_restore_drive_title">الاستعادة من Google Drive</string> <!-- TODO: machine translated | EN: Restore from Google Drive -->

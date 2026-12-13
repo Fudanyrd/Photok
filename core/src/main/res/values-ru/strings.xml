@@ -564,6 +564,7 @@
     <string name="cloud_backup_error_network">Ошибка сети. Проверьте подключение и повторите попытку.</string> <!-- TODO: machine translated | EN: Network error. Check your connection and try again. -->
     <string name="cloud_backup_error_remote">Google Drive вернул ошибку (%1$d). Повторите попытку.</string> <!-- TODO: machine translated | EN: Google Drive returned an error (%1$d). Please try again. -->
     <string name="cloud_backup_error_cancelled">Операция отменена.</string> <!-- TODO: machine translated | EN: The operation was canceled. -->
+    <string name="cloud_backup_error_storage">Ошибка файловой системы.</string> <!-- TODO: machine translated | EN: Filesystem error. -->
     <string name="cloud_backup_error_generic">Что-то пошло не так. Повторите попытку.</string> <!-- TODO: machine translated | EN: Something went wrong. Please try again. -->
     <string name="cloud_backup_confirm_password">Подтвердите пароль хранилища, чтобы создать резервную копию.</string> <!-- TODO: machine translated | EN: Confirm your vault password to create the backup. -->
     <string name="import_menu_restore_drive_title">Восстановить из Google Drive</string> <!-- TODO: machine translated | EN: Restore from Google Drive -->

@@ -564,6 +564,7 @@
     <string name="cloud_backup_error_network">Erreur réseau. Vérifiez votre connexion et réessayez.</string> <!-- TODO: machine translated | EN: Network error. Check your connection and try again. -->
     <string name="cloud_backup_error_remote">Google Drive a renvoyé une erreur (%1$d). Veuillez réessayer.</string> <!-- TODO: machine translated | EN: Google Drive returned an error (%1$d). Please try again. -->
     <string name="cloud_backup_error_cancelled">L\'opération a été annulée.</string> <!-- TODO: machine translated | EN: The operation was canceled. -->
+    <string name="cloud_backup_error_storage">Erreur du système de fichiers.</string> <!-- TODO: machine translated | EN: Filesystem error. -->
     <string name="cloud_backup_error_generic">Une erreur s\'est produite. Veuillez réessayer.</string> <!-- TODO: machine translated | EN: Something went wrong. Please try again. -->
     <string name="cloud_backup_confirm_password">Confirmez le mot de passe de votre coffre-fort pour créer la sauvegarde.</string> <!-- TODO: machine translated | EN: Confirm your vault password to create the backup. -->
     <string name="import_menu_restore_drive_title">Restaurer depuis Google Drive</string> <!-- TODO: machine translated | EN: Restore from Google Drive -->

@@ -770,6 +770,8 @@ private fun errorText(error: CloudError): String = when (error) {
     is CloudError.Network -> stringResource(R.string.cloud_backup_error_network)
     is CloudError.Remote -> stringResource(R.string.cloud_backup_error_remote, error.code)
     is CloudError.Cancelled -> stringResource(R.string.cloud_backup_error_cancelled)
+    is CloudError.ZipInputError,
+    is CloudError.ZipOutputError -> stringResource(R.string.cloud_backup_error_storage)
     is CloudError.Unknown -> stringResource(R.string.cloud_backup_error_generic)
 }
 

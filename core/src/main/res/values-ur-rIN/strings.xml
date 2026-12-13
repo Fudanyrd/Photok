@@ -564,6 +564,7 @@
     <string name="cloud_backup_error_network">نیٹ ورک خرابی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string> <!-- TODO: machine translated | EN: Network error. Check your connection and try again. -->
     <string name="cloud_backup_error_remote">Google Drive نے خرابی لوٹائی (%1$d)۔ براہ کرم دوبارہ کوشش کریں۔</string> <!-- TODO: machine translated | EN: Google Drive returned an error (%1$d). Please try again. -->
     <string name="cloud_backup_error_cancelled">کارروائی منسوخ کر دی گئی۔</string> <!-- TODO: machine translated | EN: The operation was canceled. -->
+    <string name="cloud_backup_error_storage">فائل سسٹم کی خرابی۔</string> <!-- TODO: machine translated | EN: Filesystem error. -->
     <string name="cloud_backup_error_generic">کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔</string> <!-- TODO: machine translated | EN: Something went wrong. Please try again. -->
     <string name="cloud_backup_confirm_password">بیک اپ بنانے کے لیے اپنے والٹ کا پاس ورڈ تصدیق کریں۔</string> <!-- TODO: machine translated | EN: Confirm your vault password to create the backup. -->
     <string name="import_menu_restore_drive_title">Google Drive سے بحال کریں</string> <!-- TODO: machine translated | EN: Restore from Google Drive -->

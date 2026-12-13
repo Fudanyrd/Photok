@@ -40,6 +40,7 @@ val PhotoType.supportsSubSampling: Boolean
         PhotoType.HEIC -> true
 
         PhotoType.UNDEFINED,
+        PhotoType.TEXT,
         PhotoType.GIF,
         PhotoType.WEBP,
         PhotoType.MP4,

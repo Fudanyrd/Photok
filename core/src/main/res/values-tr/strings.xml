@@ -565,6 +565,7 @@
     <string name="cloud_backup_error_network">Ağ hatası. Bağlantınızı kontrol edip tekrar deneyin.</string> <!-- TODO: machine translated | EN: Network error. Check your connection and try again. -->
     <string name="cloud_backup_error_remote">Google Drive bir hata döndürdü (%1$d). Lütfen tekrar deneyin.</string> <!-- TODO: machine translated | EN: Google Drive returned an error (%1$d). Please try again. -->
     <string name="cloud_backup_error_cancelled">İşlem iptal edildi.</string> <!-- TODO: machine translated | EN: The operation was canceled. -->
+    <string name="cloud_backup_error_storage">Dosya sistemi hatası.</string> <!-- TODO: machine translated | EN: Filesystem error. -->
     <string name="cloud_backup_error_generic">Bir şeyler ters gitti. Lütfen tekrar deneyin.</string> <!-- TODO: machine translated | EN: Something went wrong. Please try again. -->
     <string name="cloud_backup_confirm_password">Yedeklemeyi oluşturmak için kasa şifrenizi onaylayın.</string> <!-- TODO: machine translated | EN: Confirm your vault password to create the backup. -->
     <string name="import_menu_restore_drive_title">Google Drive\'dan geri yükle</string> <!-- TODO: machine translated | EN: Restore from Google Drive -->

@@ -565,6 +565,7 @@
     <string name="cloud_backup_error_network">Nätverksfel. Kontrollera din anslutning och försök igen.</string> <!-- TODO: machine translated | EN: Network error. Check your connection and try again. -->
     <string name="cloud_backup_error_remote">Google Drive returnerade ett fel (%1$d). Försök igen.</string> <!-- TODO: machine translated | EN: Google Drive returned an error (%1$d). Please try again. -->
     <string name="cloud_backup_error_cancelled">Åtgärden avbröts.</string> <!-- TODO: machine translated | EN: The operation was canceled. -->
+    <string name="cloud_backup_error_storage">Filsystemfel.</string> <!-- TODO: machine translated | EN: Filesystem error. -->
     <string name="cloud_backup_error_generic">Något gick fel. Försök igen.</string> <!-- TODO: machine translated | EN: Something went wrong. Please try again. -->
     <string name="cloud_backup_confirm_password">Bekräfta lösenordet till ditt valv för att skapa säkerhetskopian.</string> <!-- TODO: machine translated | EN: Confirm your vault password to create the backup. -->
     <string name="import_menu_restore_drive_title">Återställ från Google Drive</string> <!-- TODO: machine translated | EN: Restore from Google Drive -->

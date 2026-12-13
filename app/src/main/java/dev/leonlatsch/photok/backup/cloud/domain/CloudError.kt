@@ -58,4 +58,8 @@ sealed class CloudError(message: String? = null, cause: Throwable? = null) :
     class Cancelled : CloudError("Cancelled")
 
     data class Unknown(override val cause: Throwable) : CloudError("Cloud backup failed", cause)
+
+    class ZipInputError(override val cause: Throwable) : CloudError("Zip input failed", cause)
+
+    class ZipOutputError(override val cause: Throwable) : CloudError("Zip output failure", cause)
 }
