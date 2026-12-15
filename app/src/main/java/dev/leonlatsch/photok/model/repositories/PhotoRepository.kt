@@ -26,6 +26,7 @@ import dev.leonlatsch.photok.model.database.dao.AlbumDao
 import dev.leonlatsch.photok.model.database.dao.PhotoDao
 import dev.leonlatsch.photok.model.database.entity.Photo
 import dev.leonlatsch.photok.model.database.entity.PhotoType
+import dev.leonlatsch.photok.model.database.entity.dotFileExtension
 import dev.leonlatsch.photok.model.database.entity.fileExtension
 import dev.leonlatsch.photok.model.domain.PhotoNameValidator
 import dev.leonlatsch.photok.model.io.CreateThumbnailsUseCase
@@ -47,6 +48,7 @@ import java.security.SecureRandom
 import java.util.UUID
 import javax.inject.Inject
 
+private const val MAX_SUGGESTION_ATTEMPTS = 64
 
 sealed interface PhotoRenameResult {
     data object Success : PhotoRenameResult
@@ -128,8 +130,7 @@ class PhotoRepository @Inject constructor(
             return PhotoRenameResult.InvalidName
         }
 
-        val extension = photo.type.fileExtension
-        val newFileName = (if (extension.isEmpty()) base else "$base.$extension")
+        val newFileName = (base + photo.type.dotFileExtension)
             .take(Photo.MAX_FILENAME_LENGTH)
 
         if (photoDao.countByFileNameIgnoreCase(newFileName, photo.uuid) > 0) {
@@ -140,11 +141,19 @@ class PhotoRepository @Inject constructor(
         return PhotoRenameResult.Success
     }
 
-    suspend fun suggestUniqueBaseName(): String {
-        while (true) {
+    suspend fun suggestUniqueBaseName(photoType: PhotoType): String {
+        val extension = photoType.dotFileExtension
+        var attempts = 0
+        while (attempts < MAX_SUGGESTION_ATTEMPTS) {
             val candidate = randomBaseName()
-            if (photoDao.countByFileNameIgnoreCase(candidate, "") == 0) return candidate
+            if (photoDao.countByFileNameIgnoreCase(candidate + extension, "") == 0) {
+                return candidate
+            }
+            attempts += 1
         }
+        // Though it's unlikely to reach here for real albums, I use the counter
+        // to avoid scanning the photo table (possibly) indefinitely.
+        return ""
     }
 
     private fun randomBaseName(): String {

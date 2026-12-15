@@ -52,3 +52,10 @@ val PhotoType.fileExtension: String
         PhotoType.TEXT -> "txt"
         PhotoType.UNDEFINED -> ""
     }
+
+val PhotoType.dotFileExtension: String
+    get() = if (this.fileExtension.isEmpty()) {
+        ""
+    } else {
+        "." + this.fileExtension
+    }

@@ -17,6 +17,7 @@
 package dev.leonlatsch.photok.model.domain
 
 import dev.leonlatsch.photok.model.database.entity.PhotoType
+import dev.leonlatsch.photok.model.database.entity.dotFileExtension
 import dev.leonlatsch.photok.model.database.entity.fileExtension
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -65,5 +66,11 @@ class PhotoNameValidatorTest {
         assertEquals("mkv", PhotoType.MKV.fileExtension)
         assertEquals("heic", PhotoType.HEIC.fileExtension)
         assertEquals("", PhotoType.UNDEFINED.fileExtension)
+    }
+
+    @Test
+    fun `maps photo types to dotted file extensions`() {
+        assertEquals("", PhotoType.UNDEFINED.dotFileExtension)
+        assertEquals(".png", PhotoType.PNG.dotFileExtension)
     }
 }

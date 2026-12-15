@@ -192,7 +192,12 @@ class ImageViewerViewModel @AssistedInject constructor(
             }
 
             is ImageViewerUiEvent.ShowRename -> viewModelScope.launch {
-                val suggestedBaseName = photoRepository.suggestUniqueBaseName()
+                val photoType = if (event.item?.photo != null) {
+                    event.item.photo.type
+                } else {
+                    PhotoType.UNDEFINED
+                }
+                val suggestedBaseName = photoRepository.suggestUniqueBaseName(photoType)
                 inputs.update {
                     it.copy(
                         currentDialog = ImageViewerUiState.Dialog.Rename,
