@@ -436,7 +436,8 @@
     <string name="onboarding_welcome_feature_hidden">آپ کی گیلری اور دوسری ایپس سے چھپی ہوئی</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
     <string name="onboarding_welcome_feature_offline">نہ کوئی اکاؤنٹ، نہ کلاؤڈ۔ آپ کا ڈیٹا کبھی اس فون سے باہر نہیں جاتا</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
     <string name="onboarding_password_title">آپ کا پاس ورڈ</string> <!-- TODO: machine translated | EN: Your password -->
-    <string name="onboarding_password_subtitle">اپنا پاس ورڈ یاد رکھیں اور محفوظ رکھیں۔ اسے ری سیٹ نہیں کیا جا سکتا۔</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_subtitle">اگر آپ اپنا پاس ورڈ بھول جائیں تو صرف آپ کی ریکوری فریز آپ کا سیف کھول سکتی ہے۔ یہ آپ کو ابھی کچھ دیر میں ملے گی۔</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">کم از کم %1$d حروف</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">پاس ورڈ کی تصدیق کریں</string> <!-- TODO: machine translated | EN: Confirm password -->
     <string name="onboarding_biometric_title">ایک چھونے سے کھولیں</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
     <string name="onboarding_biometric_subtitle">پاس ورڈ لکھنے کے بجائے Photok کو اپنے فنگر پرنٹ سے کھولیں۔</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->
@@ -502,7 +503,6 @@
     <string name="recovery_phrase_shared">شیئر ہو گئی</string> <!-- TODO: machine translated | EN: Shared -->
     <string name="recovery_phrase_shared_description">یقینی بنائیں کہ یہ وہاں پہنچ گئی جہاں آپ نے بھیجی تھی</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
     <string name="recovery_phrase_copied_title">کلپ بورڈ پر کاپی ہو گئی</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
-    <string name="recovery_phrase_copied_description">اسے اس فون کے باہر کسی محفوظ جگہ پیسٹ کریں</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
     <string name="recovery_phrase_screenshot_title">اسکرین شاٹ لے لیا گیا</string> <!-- TODO: machine translated | EN: Screenshot taken -->
     <string name="recovery_phrase_screenshot_description">اسے اپنے اسکرین شاٹس البم میں دیکھیں</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->
 

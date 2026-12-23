@@ -91,6 +91,10 @@ class OnboardingViewModel @Inject constructor(
 
             is OnboardingUiEvent.PasswordSet -> {
                 config.systemOnboardingPasswordStrengthScore = event.strengthScore
+                telemetryService.signal(
+                    Signal.OnboardingPasswordCreated,
+                    mapOf("passwordStrengthScore" to (event.strengthScore?.toString() ?: "unknown")),
+                )
             }
 
             OnboardingUiEvent.BiometricEnableButtonClicked -> {
@@ -106,7 +110,6 @@ class OnboardingViewModel @Inject constructor(
                     is RecoveryPhraseSavedTo.Photos -> "photos"
                     is RecoveryPhraseSavedTo.File -> "file"
                     is RecoveryPhraseSavedTo.Shared -> "shared"
-                    is RecoveryPhraseSavedTo.Clipboard -> "clipboard"
                     is RecoveryPhraseSavedTo.Screenshot -> "screenshot"
                     null -> "none"
                 }
